@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador Automático de PDFs - Entregas IT</title>
+    
+    <!-- Librería para leer archivos Excel (.xlsx, .xlsm) -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    
+    <!-- Librería para manipular PDFs -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    
+    <!-- Librerías para empaquetar todo en un archivo ZIP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 40px; background-color: #f9f9f9; }
+        .container { background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto; }
+        h2 { color: #003366; margin-top: 0; }
+        .instrucciones { color: #555; margin-bottom: 20px; line-height: 1.5; }
+        input[type="file"] { display: block; margin-bottom: 20px; border: 1px solid #ccc; padding: 10px; width: 100%; box-sizing: border-box; }
+        button { background-color: #0078D4; color: white; border: none; padding: 12px 20px; font-size: 16px; border-radius: 4px; cursor: pointer; width: 100%; transition: background 0.3s; }
+        button:hover:not(:disabled) { background-color: #005a9e; }
+        button:disabled { background-color: #cccccc; cursor: not-allowed; }
+        #status { margin-top: 20px; font-weight: bold; text-align: center; color: #333; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Generador de Actas de Entrega</h2>
+        <p class="instrucciones">
+            1. Selecciona tu archivo Excel (<strong>.xlsm</strong> o .xlsx).<br>
+            2. Haz clic en "Generar PDFs".<br>
+            3. Se descargará un archivo ZIP con todos los documentos F15 rellenados.
+        </p>
+
+        <input type="file" id="excelFile" accept=".xlsx, .xlsm, .xls, .csv">
+        
+        <button id="generarBtn" disabled>Generar y Descargar PDFs</button>
+        
+        <div id="status">Esperando archivo Excel...</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
